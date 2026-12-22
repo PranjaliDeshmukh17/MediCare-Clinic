@@ -67,7 +67,7 @@ postman/     Postman collection
 screenshots/
 ```
 
-## Deployment (MongoDB Atlas + Render)
+## Live Deployment (MongoDB Atlas + Render)
 The backend also serves the built React app, so one service and one link are enough.
 
 1. Create a free cluster on MongoDB Atlas, add a database user, allow network access for your server, and copy the connection string.
