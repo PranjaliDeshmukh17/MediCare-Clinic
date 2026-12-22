@@ -2,7 +2,7 @@
 
 A web app to manage a clinic's doctors, patients and appointments, with Admin, Doctor and Patient roles.
 
-**Live demo:** _add your link here after deploying_
+**Live Demo:** [MediCare Clinic](https://medicare-clinic-w09t.onrender.com)
 
 ## Technology
 React (Vite), Bootstrap, Node.js, Express, MongoDB (Mongoose), JWT, bcrypt, Postman, Git.
