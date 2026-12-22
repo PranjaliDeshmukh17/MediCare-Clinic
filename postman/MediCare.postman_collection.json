@@ -1,0 +1,379 @@
+{
+  "info": {
+    "name": "MediCare API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "doctorId",
+      "value": ""
+    },
+    {
+      "key": "patientId",
+      "value": ""
+    },
+    {
+      "key": "appointmentId",
+      "value": ""
+    },
+    {
+      "key": "date",
+      "value": "2026-12-28"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register a patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/register",
+            "description": "Register a patient. Access: Public",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"email\": \"ravi@example.com\",\n  \"password\": \"ChangeMe123\",\n  \"phone\": \"9111111111\",\n  \"dateOfBirth\": \"1995-05-05\",\n  \"gender\": \"Male\",\n  \"address\": \"Pune\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Log in and get a token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "description": "Log in and get a token. Access: Public",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@medicare.test\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const t = pm.response.json().token;",
+                  "if (t) pm.collectionVariables.set(\"token\", t);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/auth/me",
+            "description": "Current user. Access: Any user"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "List doctors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/doctors",
+            "description": "List doctors (admin also sees inactive). Access: Any user"
+          }
+        },
+        {
+          "name": "Doctor profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/doctors/{{doctorId}}",
+            "description": "Doctor profile. Access: Any user"
+          }
+        },
+        {
+          "name": "Free time slots on a date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/doctors/{{doctorId}}/slots?date={{date}}",
+            "description": "Free time slots on a date. Access: Any user"
+          }
+        },
+        {
+          "name": "Add a doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/doctors",
+            "description": "Add a doctor. Access: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Neha Iyer\",\n  \"email\": \"neha@example.com\",\n  \"password\": \"ChangeMe123\",\n  \"department\": \"Dermatology\",\n  \"specialization\": \"Dermatologist\",\n  \"fees\": 600,\n  \"availableDays\": [\n    \"Mon\",\n    \"Wed\",\n    \"Fri\"\n  ],\n  \"startTime\": \"10:00\",\n  \"endTime\": \"14:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Edit a doctor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/doctors/{{doctorId}}",
+            "description": "Edit a doctor. Access: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fees\": 700\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate or reactivate",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/doctors/{{doctorId}}/active",
+            "description": "Deactivate or reactivate. Access: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": false\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "My profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/patients/me",
+            "description": "My profile. Access: Patient"
+          }
+        },
+        {
+          "name": "Update my profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/patients/me",
+            "description": "Update my profile. Access: Patient",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"9222222222\",\n  \"address\": \"Nagpur\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List patients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/patients",
+            "description": "List patients. Access: Admin"
+          }
+        },
+        {
+          "name": "Patient record and history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/patients/{{patientId}}",
+            "description": "Patient record and history. Access: Admin, own Doctor"
+          }
+        },
+        {
+          "name": "Edit a patient",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/patients/{{patientId}}",
+            "description": "Edit a patient. Access: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"9333333333\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate or reactivate",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/patients/{{patientId}}/active",
+            "description": "Deactivate or reactivate. Access: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": false\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Own appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/appointments",
+            "description": "Own appointments (admin: all). Optional ?status=. Access: Any user"
+          }
+        },
+        {
+          "name": "Appointment with consultation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/appointments/{{appointmentId}}",
+            "description": "Appointment with consultation. Access: Involved user, Admin"
+          }
+        },
+        {
+          "name": "Book an appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/appointments",
+            "description": "Book an appointment. Access: Patient",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorId\": \"{{doctorId}}\",\n  \"appointmentDate\": \"{{date}}\",\n  \"appointmentTime\": \"11:30 AM\",\n  \"reason\": \"General Consultation\"\n}"
+            }
+          }
+        },
+        {
+          "name": "approved/rejected",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/appointments/{{appointmentId}}/status",
+            "description": "approved/rejected (doctor, admin); cancelled (patient, admin). Access: Doctor, Admin, Patient",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Save consultation and complete",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/appointments/{{appointmentId}}/consultation",
+            "description": "Save consultation and complete. Access: Doctor",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Mild fever\",\n  \"diagnosis\": \"Viral fever\",\n  \"prescription\": \"Demo only\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Totals and recent appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/dashboard",
+            "description": "Totals and recent appointments. Access: Admin"
+          }
+        }
+      ]
+    }
+  ]
+}
